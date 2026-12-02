@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strings"
 )
 
@@ -27,6 +28,19 @@ func calcDistance(input string) int {
 	return distance
 }
 
+func sortOptimally(input string) string {
+
+	// I think this is just: sort into r->v->b->g->y->o, right?
+	desiredOrder := "rvbgyo"
+	inputRunes := []rune(input)
+	slices.SortFunc(inputRunes,
+		func(a, b rune) int {
+			return strings.IndexRune(desiredOrder, a) - strings.IndexRune(desiredOrder, b)
+		})
+	return string(inputRunes)
+
+}
+
 func main() {
 
 	if len(os.Args) < 2 {
@@ -45,7 +59,7 @@ func main() {
 
 	for scanner.Scan() {
 		line := scanner.Text()
-		distance := calcDistance(line)
+		distance := calcDistance(sortOptimally(line))
 		fmt.Println("distance", distance)
 	}
 }
