@@ -38,14 +38,16 @@ func main() {
 
 	fmt.Println("hiya", len(numFreq))
 
-	nums := make([]pairFreq, len(numFreq))
+	nums := make([]pairFreq, 0)
 	for value, freq := range numFreq {
 		nums = append(nums, pairFreq{value: value, freq: freq})
 	}
 	slices.SortFunc(nums,
 		func(a, b pairFreq) int {
-			return b.freq - a.freq
+			return a.freq - b.freq
 		})
+
+	fmt.Println(nums)
 
 	answer := 1
 	for i := range 3 {
