@@ -44,11 +44,15 @@ func minInstructions(b Barcode) int {
 
 func main() {
 	total := 0
+	var bigBarCode Barcode
 	for l := range utils.ReadInput(os.Args) {
 		bcLen := minInstructions(Barcode(l))
 		total += bcLen
 		fmt.Println(l, bcLen)
+		bigBarCode += Barcode(l)
 	}
-	fmt.Println("answer", total)
+	fmt.Println("answer part 1", total)
+	total2 := minInstructions(bigBarCode)
+	fmt.Println("answer part 2", total2)
 
 }
