@@ -200,28 +200,36 @@ func main() {
 		// Calculate the newest state
 		newState := opList[len(opList)-1].apply(s)
 
-		if newState == 12 {
-			fmt.Println("produced 12", opList)
-		}
-
 		// If we've seen this already, great! Prune.
+		// Otherwise, mark seen
 		if states[newState] {
 			continue
 		}
 
-		// Otherwise, mark and queue more work
-		states[newState] = true
-		if len(opList) >= 3 {
+		// (Pt 1) If this would create 4 ops, prune
+		// if len(opList) >= 3 {
+		// 	continue
+		// }
+
+		// (Pt 2) If this answer is >4 digits, prune.
+		strNewState := strconv.Itoa(int(newState))
+		if len(strNewState) > 4 {
 			continue
 		}
+
+		states[newState] = true
+
+		// Otherwise, mark and queue more work
 		for _, op := range ops {
-			newOpList := append(opList, op)
+			newOpList := []Op{}
+			newOpList = append(newOpList, opList...)
+			newOpList = append(newOpList, op)
 			todo = append(todo, item{newState, newOpList})
 		}
 
 	}
 
-	fmt.Println(states)
+	//fmt.Println(states)
 	answer := 0
 	for k, _ := range states {
 		answer += int(k)
