@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strconv"
 )
 
 func ReadInput(args []string) func(func(string) bool) {
@@ -32,4 +33,12 @@ func ReadInput(args []string) func(func(string) bool) {
 			}
 		}
 	}
+}
+
+func Atoi(s string) int {
+	v, err := strconv.Atoi(s)
+	if err != nil {
+		log.Fatal("Could not convert to int", s)
+	}
+	return v
 }
